@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBOT SMART TAWAF | Control Center</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="bi bi-robot"></i></div>
+            <div>
+                <h2>SMART TAWAF</h2>
+                <span>ROBOT CONTROL SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </button>
+            <button class="nav-link" data-page="control">
+                <i class="bi bi-controller"></i> Robot Controller
+            </button>
+            <button class="nav-link" data-page="camera">
+                <i class="bi bi-camera-video"></i> Camera Monitoring
+            </button>
+            <button class="nav-link" data-page="audio">
+                <i class="bi bi-music-note-beamed"></i> Audio Manager
+            </button>
+            <button class="nav-link" data-page="checkpoint">
+                <i class="bi bi-geo-alt"></i> Checkpoint System
+            </button>
+            <button class="nav-link" data-page="logs">
+                <i class="bi bi-clock-history"></i> Activity Logs
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-card">
+                <div class="connection-title">
+                    <span class="status-dot offline" id="sidebarDot"></span>
+                    <span id="sidebarConnection">Disconnected</span>
+                </div>
+                <small>ESP32 Connection</small>
+                <button id="connectBtn" class="connect-btn">
+                    <i class="bi bi-wifi"></i> Connect Robot
+                </button>
+            </div>
+            <div class="sidebar-footer">ROBOT SMART TAWAF © 2026</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn mobile-menu" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Welcome to Robot Smart Tawaf Control Center</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="date-display" id="currentDate"></span>
+                <button class="icon-btn" id="themeToggle" title="Change theme">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+                <div class="profile">
+                    <div class="profile-avatar"><i class="bi bi-person-fill"></i></div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Operator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow">AUTONOMOUS ROBOT SYSTEM</span>
+                        <h1>Robot Smart Tawaf</h1>
+                        <p>Monitor, manage and control your robot from one place.</p>
+                    </div>
+                    <div class="banner-icon"><i class="bi bi-robot"></i></div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>System Overview</h3>
+                        <p>Real-time robot information</p>
+                    </div>
+                    <span class="live-label"><span class="status-dot"></span> SYSTEM MONITOR</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="bi bi-robot"></i></div>
+                        <div class="stat-info">
+                            <span>Robot Status</span>
+                            <h3 id="robotStatus">STOPPED</h3>
+                            <small id="robotModeText">Standby mode</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="bi bi-geo-alt"></i></div>
+                        <div class="stat-info">
+                            <span>Current Checkpoint</span>
+                            <h3 id="currentCheckpoint">CP 01</h3>
+                            <small>Robot location</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="bi bi-volume-up"></i></div>
+                        <div class="stat-info">
+                            <span>Audio Status</span>
+                            <h3 id="audioStatus">IDLE</h3>
+                            <small id="audioStatusText">No audio playing</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="bi bi-wifi"></i></div>
+                        <div class="stat-info">
+                            <span>Connection</span>
+                            <h3 id="connectionStatus">OFFLINE</h3>
+                            <small>ESP32 controller</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="panel robot-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Robot Operation</h3>
+                                <p>Automatic movement control</p>
+                            </div>
+                            <span class="mode-badge" id="modeBadge">STANDBY</span>
+                        </div>
+
+                        <div class="robot-visual">
+                            <i class="bi bi-robot"></i>
+                            <h3>SMART TAWAF ROBOT</h3>
+                            <p id="robotDescription">Robot is currently waiting for instructions.</p>
+                        </div>
+
+                        <div class="operation-buttons">
+                            <button class="btn btn-success" id="startAuto">
+                                <i class="bi bi-play-fill"></i> START AUTO
+                            </button>
+                            <button class="btn btn-danger" id="stopRobot">
+                                <i class="bi bi-stop-fill"></i> EMERGENCY STOP
+                            </button>
+                        </div>
+
+                        <button class="btn btn-outline full-btn" data-goto="control">
+                            Open Robot Controller <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Camera Preview</h3>
+                                <p>ESP32-CAM AI Thinker</p>
+                            </div>
+                            <span class="camera-indicator">CAMERA</span>
+                        </div>
+
+                        <div class="camera-preview">
+                            <div class="camera-placeholder">
+                                <i class="bi bi-camera-video"></i>
+                                <h4>Camera Preview</h4>
+                                <p>Connect ESP32-CAM to view live stream.</p>
+                            </div>
+                            <img id="dashboardCamera" alt="Robot camera" hidden>
+                        </div>
+
+                        <button class="btn btn-outline full-btn" data-goto="camera">
+                            Open Camera <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel checkpoint-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Checkpoint Progress</h3>
+                            <p>Robot journey monitoring</p>
+                        </div>
+                        <button class="text-btn" data-goto="checkpoint">View All</button>
+                    </div>
+                    <div class="checkpoint-progress" id="dashboardCheckpoints"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Recent Activities</h3>
+                            <p>Latest system events</p>
+                        </div>
+                        <button class="text-btn" data-goto="logs">View Logs</button>
+                    </div>
+                    <div id="dashboardLogs" class="activity-list"></div>
+                </div>
+            </section>
+
+            <!-- ROBOT CONTROLLER -->
+            <section class="page" id="control">
+                <div class="page-intro">
+                    <h1>Robot Controller</h1>
+                    <p>Manage automatic and manual robot movement.</p>
+                </div>
+
+                <div class="control-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Operation Mode</h3>
+                                <p>Select robot operating mode</p>
+                            </div>
+                        </div>
+
+                        <div class="mode-selector">
+                            <button class="mode-option selected" data-mode="auto">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <strong>Automatic Mode</strong>
+                                <small>Follow IR checkpoints</small>
+                            </button>
+                            <button class="mode-option" data-mode="manual">
+                                <i class="bi bi-controller"></i>
+                                <strong>Manual Mode</strong>
+                                <small>Control robot manually</small>
+                            </button>
+                        </div>
+
+                        <div class="control-status">
+                            <span>Current Mode</span>
+                            <strong id="controlMode">AUTOMATIC</strong>
+                        </div>
+
+                        <div class="operation-buttons">
+                            <button class="btn btn-success" id="controlStart">
+                                <i class="bi bi-play-fill"></i> START ROBOT
+                            </button>
+                            <button class="btn btn-danger" id="controlStop">
+                                <i class="bi bi-stop-fill"></i> STOP ROBOT
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Manual Joystick</h3>
+                                <p>Use the controls to move your robot</p>
+                            </div>
+                            <span class="mode-badge">MANUAL</span>
+                        </div>
+
+                        <div class="joystick">
+                            <button class="direction up" data-direction="forward" aria-label="Forward">
+                                <i class="bi bi-chevron-up"></i>
+                            </button>
+                            <button class="direction left" data-direction="left" aria-label="Left">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            <button class="direction center" disabled>
+                                <i class="bi bi-robot"></i>
+                            </button>
+                            <button class="direction right" data-direction="right" aria-label="Right">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                            <button class="direction down" data-direction="backward" aria-label="Backward">
+                                <i class="bi bi-chevron-down"></i>
+                            </button>
+                        </div>
+
+                        <p class="joystick-note">Select MANUAL MODE and start the robot before using the joystick.</p>
+
+                        <div class="speed-control">
+                            <label for="speedRange">Motor Speed <strong id="speedValue">150</strong></label>
+                            <input type="range" id="speedRange" min="0" max="255" value="150">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel emergency-panel">
+                    <div>
+                        <h3><i class="bi bi-exclamation-triangle"></i> Emergency Stop</h3>
+                        <p>Immediately request the robot to stop all motor movement.</p>
+                    </div>
+                    <button class="btn btn-danger" id="emergencyStop">EMERGENCY STOP</button>
+                </div>
+            </section>
+
+            <!-- CAMERA -->
+            <section class="page" id="camera">
+                <div class="page-intro">
+                    <h1>Camera Monitoring</h1>
+                    <p>Live monitoring from ESP32-CAM AI Thinker.</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Live Camera Feed</h3>
+                            <p>Robot front camera</p>
+                        </div>
+                        <span class="camera-indicator" id="cameraStatus">NOT CONNECTED</span>
+                    </div>
+
+                    <div class="camera-large">
+                        <img id="liveCamera" alt="ESP32 CAM live stream" hidden>
+                        <div class="camera-placeholder" id="cameraPlaceholder">
+                            <i class="bi bi-camera-video"></i>
+                            <h3>No Camera Signal</h3>
+                            <p>Enter the ESP32-CAM stream address to start monitoring.</p>
+                        </div>
+                    </div>
+
+                    <div class="camera-settings">
+                        <input type="text" id="cameraURL" placeholder="http://192.168.4.2:81/stream">
+                        <button class="btn btn-primary" id="loadCamera">
+                            <i class="bi bi-camera"></i> Load Camera
+                        </button>
+                        <button class="btn btn-outline" id="stopCamera">Disconnect</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AUDIO -->
+            <section class="page" id="audio">
+                <div class="page-intro">
+                    <h1>Audio Manager</h1>
+                    <p>Manage automatic and manual audio playback.</p>
+                </div>
+
+                <div class="audio-grid">
+                    <div class="panel audio-player-panel">
+                        <div class="audio-cover">
+                            <i class="bi bi-music-note-beamed"></i>
+                        </div>
+                        <span class="eyebrow">NOW PLAYING</span>
+                        <h2 id="nowPlaying">No Audio Selected</h2>
+                        <p id="audioTrackInfo">Select an audio track below.</p>
+
+                        <div class="audio-progress">
+                            <div class="progress-track">
+                                <div id="audioProgress"></div>
+                            </div>
+                            <div class="audio-time">
+                                <span id="audioCurrentTime">0:00</span>
+                                <span id="audioDuration">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="player-controls">
+                            <button class="icon-btn" id="prevTrack"><i class="bi bi-skip-backward-fill"></i></button>
+                            <button class="play-btn" id="playAudio"><i class="bi bi-play-fill"></i></button>
+                            <button class="icon-btn" id="nextTrack"><i class="bi bi-skip-forward-fill"></i></button>
+                        </div>
+
+                        <div class="volume-control">
+                            <i class="bi bi-volume-down"></i>
+                            <input type="range" id="volumeRange" min="0" max="30" value="20">
+                            <span id="volumeValue">20</span>
+                        </div>
+                        <p class="audio-note">Manual playback controls the robot's DFPlayer Mini when connected. Browser preview is also available.</p>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Audio Library</h3>
+                                <p>Available audio tracks</p>
+                            </div>
+                            <span class="mode-badge">MP3 LIBRARY</span>
+                        </div>
+                        <div class="track-list" id="trackList"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Automatic Audio Settings</h3>
+                            <p>Assign audio tracks to robot checkpoints</p>
+                        </div>
+                    </div>
+                    <div id="audioAssignments" class="assignment-list"></div>
+                    <button class="btn btn-primary" id="saveAssignments">
+                        <i class="bi bi-save"></i> Save Audio Assignments
+                    </button>
+                </div>
+            </section>
+
+            <!-- CHECKPOINT -->
+            <section class="page" id="checkpoint">
+                <div class="page-intro">
+                    <h1>Checkpoint System</h1>
+                    <p>Monitor the five IR sensors and checkpoint progress.</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>IR Sensor Monitoring</h3>
+                            <p>Live readings from ESP32</p>
+                        </div>
+                        <span class="mode-badge">5 IR SENSORS</span>
+                    </div>
+                    <div class="sensor-grid" id="sensorGrid"></div>
+                    <p class="sensor-note">Sensor readings will update when the ESP32 sends sensor data.</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Checkpoint Configuration</h3>
+                            <p>Audio assignment for each checkpoint</p>
+                        </div>
+                    </div>
+                    <div id="checkpointList" class="checkpoint-list"></div>
+                </div>
+            </section>
+
+            <!-- LOGS -->
+            <section class="page" id="logs">
+                <div class="page-intro">
+                    <h1>Activity Logs</h1>
+                    <p>View robot operations and system activities.</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>System History</h3>
+                            <p>Recorded activities</p>
+                        </div>
+                        <button class="btn btn-outline btn-small" id="clearLogs">Clear Logs</button>
+                    </div>
+                    <div id="fullLogs" class="activity-list"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
